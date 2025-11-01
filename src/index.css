@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 28 40% 98%;
+    --foreground: 28 20% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 28 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 28 20% 15%;
+
+    --primary: 30 45% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 28 30% 92%;
+    --secondary-foreground: 28 20% 15%;
+
+    --muted: 28 20% 95%;
+    --muted-foreground: 28 15% 45%;
+
+    --accent: 35 50% 70%;
+    --accent-foreground: 28 20% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 28 15% 88%;
+    --input: 28 15% 88%;
+    --ring: 30 45% 65%;
+
+    --radius: 0.75rem;
+
+    /* Wedding-specific colors */
+    --gold: 35 60% 70%;
+    --gold-light: 35 50% 85%;
+    --champagne: 28 35% 90%;
+    --rose-gold: 15 50% 75%;
+
+    /* Gradients */
+    --gradient-romantic: linear-gradient(135deg, hsl(35 50% 85%) 0%, hsl(28 40% 95%) 100%);
+    --gradient-elegant: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(28 35% 95%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(35 60% 75%) 0%, hsl(30 55% 70%) 100%);
+
+    /* Shadows */
+    --shadow-elegant: 0 10px 40px -15px hsl(30 45% 65% / 0.2);
+    --shadow-soft: 0 4px 20px -8px hsl(30 40% 60% / 0.15);
+
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 28 15% 8%;
+    --foreground: 28 20% 95%;
+    --card: 28 15% 10%;
+    --card-foreground: 28 20% 95%;
+    --popover: 28 15% 10%;
+    --popover-foreground: 28 20% 95%;
+    --primary: 30 45% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 28 15% 15%;
+    --secondary-foreground: 28 20% 95%;
+    --muted: 28 10% 20%;
+    --muted-foreground: 28 15% 60%;
+    --accent: 35 50% 70%;
+    --accent-foreground: 28 20% 95%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 28 15% 20%;
+    --input: 28 15% 20%;
+    --ring: 30 45% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: 'Playfair Display', 'Georgia', serif;
+  }
+
+  .font-sans {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-[hsl(var(--gold))] to-[hsl(var(--rose-gold))] bg-clip-text text-transparent;
+  }
+
+  .wedding-card {
+    @apply bg-card rounded-xl shadow-[var(--shadow-elegant)] border border-border/50;
+  }
+
+  .wedding-button {
+    @apply bg-gradient-to-r from-[hsl(var(--gold))] to-[hsl(var(--rose-gold))] 
+           text-white px-8 py-4 rounded-full font-medium
+           shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-elegant)]
+           transition-all duration-300 hover:scale-105;
+  }
+
+  .scroll-fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+
+  .scroll-fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
